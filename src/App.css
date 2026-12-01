@@ -2,10 +2,7 @@
   display: grid;
   grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
   min-height: 100svh;
-  background:
-    linear-gradient(var(--shell-overlay), var(--shell-overlay)),
-    url("/@fs/C:/Users/Murali/AppData/Roaming/Code/agentSessionData/39c83c72-bb44-4392-b092-51deb31debee/attachments/52bd0e4b-6612-49f3-bfe4-cc67b92be5d8/Pasted%20Image.png")
-      center / cover fixed no-repeat;
+ background-image: url("/Pasted Image.png");
 }
 
 .app-content {
