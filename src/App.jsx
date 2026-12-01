@@ -827,6 +827,8 @@ function App() {
                           className="motivation-image motivation-flip-front"
                           src={image.src}
                           alt={copy === 1 ? "" : image.alt}
+                          loading="lazy"
+                          decoding="async"
                         />
                         {image.flipType === "video" ? (
                           <video
@@ -837,7 +839,7 @@ function App() {
                             autoPlay={isFlipped}
                             muted
                             playsInline
-                            preload="metadata"
+                            preload="none"
                             onEnded={() => setFlippedMotivationImage(null)}
                           />
                         ) : (
@@ -845,6 +847,8 @@ function App() {
                             className="motivation-image motivation-flip-back"
                             src={image.flipSrc}
                             alt={copy === 1 ? "" : image.flipAlt}
+                            loading="lazy"
+                            decoding="async"
                           />
                         )}
                       </span>
@@ -855,6 +859,8 @@ function App() {
                       className="motivation-image"
                       src={image.src}
                       alt={copy === 1 ? "" : image.alt}
+                      loading="lazy"
+                      decoding="async"
                     />
                   );
                 })}
@@ -1018,7 +1024,7 @@ function App() {
                       );
                     })()}
                     <div className={`streak-count-hero ${count === 0 ? "is-missing" : ""}`}>
-                      {count > 0 && <img src={completedEmoji} alt="Completed streak" />}
+                      {count > 0 && <img src={completedEmoji} alt="Completed streak" loading="lazy" decoding="async" />}
                       <strong>{count}</strong>
                       <span>day streak!</span>
                     </div>
@@ -1086,7 +1092,12 @@ function App() {
                             className={`streak-circle ${day.completed ? "is-complete" : "is-incomplete"}`}
                             aria-label={`${day.date.toLocaleDateString("en-US", { month: "long", day: "numeric" })}: ${day.completed ? "complete" : "not complete"}`}
                           >
-                            <img src={day.completed ? completedEmoji : incompleteEmoji} alt="" />
+                            <img
+                              src={day.completed ? completedEmoji : incompleteEmoji}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                            />
                           </span>
                           {day.isToday && <span className="today-label">Today</span>}
                         </div>
@@ -1207,12 +1218,12 @@ function App() {
               ) : (
                 <label className={item.completed ? "completed" : ""}>
                   {item.completed ? (
-                    <img className="task-status-emoji" src={completedEmoji} alt="Completed task" />
+                    <img className="task-status-emoji" src={completedEmoji} alt="Completed task" loading="lazy" decoding="async" />
                   ) : isIncomplete(item) ? (
-                    <img className="task-status-emoji" src={incompleteEmoji} alt="Incomplete task" />
+                    <img className="task-status-emoji" src={incompleteEmoji} alt="Incomplete task" loading="lazy" decoding="async" />
                   ) : (
                     <>
-                      <img className="task-status-emoji" src={incompleteEmoji} alt="Pending task" />
+                      <img className="task-status-emoji" src={incompleteEmoji} alt="Pending task" loading="lazy" decoding="async" />
                       <input
                         className="task-checkbox"
                         type="checkbox"
